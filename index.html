@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Yüzde, indirim, KDV, yakıt, kredi, maaş zammı, kâr-zarar ve yaş hesaplama araçları. Ücretsiz ve kolay hesaplama.">
+<meta name="theme-color" content="#1457d9">
+<title>HesapKolay – Ücretsiz Hesaplama Araçları</title>
+<style>
+:root{--blue:#1457d9;--ink:#172033;--muted:#64748b;--bg:#f4f7fb;--line:#e5eaf2;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#1249b8,#2879ef);color:white;padding:28px 18px 34px}
+.wrap{max-width:1000px;margin:auto}.brand{font-size:25px;font-weight:850;letter-spacing:-.7px}.tag{opacity:.9;font-size:14px;margin-top:4px}
+.hero{padding:25px 0 8px}.hero h1{font-size:clamp(27px,6vw,42px);line-height:1.12;margin:0 0 10px}.hero p{margin:0;opacity:.9;max-width:620px}
+main{max-width:1000px;margin:-15px auto 0;padding:0 14px 40px}
+.search{width:100%;padding:15px 16px;border:1px solid var(--line);border-radius:14px;font-size:16px;box-shadow:0 5px 18px #12264a0d;outline:none}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 5px 20px #12264a08}
+.card h2{font-size:18px;margin:0 0 5px}.desc{font-size:13px;color:var(--muted);margin:0 0 15px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{min-width:0}.field.full{grid-column:1/-1}
+label{display:block;font-size:12px;font-weight:650;color:#526078;margin-bottom:5px}
+input{width:100%;padding:11px 10px;border:1px solid #dbe2ec;border-radius:10px;font-size:16px;min-width:0;background:#fff;color:var(--ink)}
+button{border:0;background:var(--blue);color:white;font-size:14px;font-weight:700;padding:11px 14px;border-radius:10px;width:100%;margin-top:12px;cursor:pointer}
+.result{margin-top:12px;padding:12px;background:#edf4ff;border-radius:10px;font-weight:750;color:#1045a7;min-height:43px;overflow-wrap:anywhere}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:7px}
+section.info{margin-top:22px;background:white;border:1px solid var(--line);border-radius:16px;padding:20px}
+section.info h2{font-size:19px;margin:0 0 8px}section.info p{color:#536078;font-size:14px;line-height:1.65}
+footer{text-align:center;padding:24px;color:var(--muted);font-size:12px}
+.hidden{display:none!important}
+@media(max-width:420px){.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.card{padding:15px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">HesapKolay</div><div class="tag">Günlük hesaplamalar, kolayca.</div>
+  <div class="hero"><h1>Aradığın hesabı<br>hemen yap.</h1><p>Ücretsiz hesaplama araçları. Değerleri gir, sonucunu saniyeler içinde öğren.</p></div>
+</div></header>
+<main>
+<input class="search" id="search" placeholder="Hesaplama ara… Örn. yakıt, KDV, indirim" aria-label="Hesaplama araçlarında ara">
+<div class="tools" id="tools">
+<article class="card" data-tags="yüzde oran matematik"><h2>Yüzde hesaplama</h2><p class="desc">Bir sayının belirli yüzdesini bul.</p>
+<div class="fields"><div class="field"><label for="yp">Sayı</label><input id="yp" type="number" placeholder="1000"></div><div class="field"><label for="yo">Yüzde (%)</label><input id="yo" type="number" placeholder="18"></div></div><button onclick="calcPercent()">Hesapla</button><div class="result" id="yr">Sonuç burada görünecek.</div></article>
+<article class="card" data-tags="indirim kampanya alışveriş"><h2>İndirim hesaplama</h2><p class="desc">İndirimli ürünün yeni fiyatını öğren.</p>
+<div class="fields"><div class="field"><label for="ip">İlk fiyat (TL)</label><input id="ip" type="number" min="0" placeholder="1500"></div><div class="field"><label for="io">İndirim (%)</label><input id="io" type="number" min="0" max="100" placeholder="20"></div></div><button onclick="calcDiscount()">Hesapla</button><div class="result" id="ir">Sonuç burada görünecek.</div></article>
+<article class="card" data-tags="kdv vergi dahil hariç"><h2>KDV hesaplama</h2><p class="desc">KDV ekle veya KDV dahil fiyattan ayır.</p>
+<div class="fields"><div class="field"><label for="kp">Tutar (TL)</label><input id="kp" type="number" min="0" placeholder="1000"></div><div class="field"><label for="ko">KDV oranı (%)</label><input id="ko" type="number" min="0" placeholder="20" value="20"></div></div><button onclick="calcVat()">Hesapla</button><div class="result" id="kr">Sonuç burada görünecek.</div><div class="note">Oranı ihtiyacına göre değiştir. Uygulanacak KDV oranını işlemine göre kontrol et.</div></article>
+<article class="card" data-tags="yakıt benzin mazot motor araç tüketim"><h2>Yakıt maliyeti hesaplama</h2><p class="desc">Yolculuğunun yaklaşık yakıt masrafını hesapla.</p>
+<div class="fields"><div class="field"><label for="km">Mesafe (km)</label><input id="km" type="number" min="0" placeholder="250"></div><div class="field"><label for="lt">Tüketim (L/100 km)</label><input id="lt" type="number" min="0" placeholder="6.5"></div><div class="field full"><label for="fp">Yakıt litre fiyatı (TL)</label><input id="fp" type="number" min="0" placeholder="45"></div></div><button onclick="calcFuel()">Hesapla</button><div class="result" id="fr">Sonuç burada görünecek.</div></article>
+<article class="card" data-tags="kredi taksit faiz borç finans"><h2>Kredi taksit hesaplama</h2><p class="desc">Aylık eşit taksit için yaklaşık hesaplama.</p>
+<div class="fields"><div class="field"><label for="ka">Kredi tutarı (TL)</label><input id="ka" type="number" min="0" placeholder="100000"></div><div class="field"><label for="kv">Vade (ay)</label><input id="kv" type="number" min="1" placeholder="12"></div><div class="field full"><label for="kf">Aylık faiz (%)</label><input id="kf" type="number" min="0" step="0.01" placeholder="3.5"></div></div><button onclick="calcLoan()">Hesapla</button><div class="result" id="krd">Sonuç burada görünecek.</div><div class="note">Vergi, sigorta, tahsis ücreti ve bankaya özel masraflar dahil değildir. Teklif yerine geçmez.</div></article>
+<article class="card" data-tags="maaş zam zam oranı gelir"><h2>Maaş zam hesaplama</h2><p class="desc">Zam sonrası maaşını ve artış tutarını bul.</p>
+<div class="fields"><div class="field"><label for="mp">Mevcut maaş (TL)</label><input id="mp" type="number" min="0" placeholder="25000"></div><div class="field"><label for="mo">Zam oranı (%)</label><input id="mo" type="number" min="0" placeholder="25"></div></div><button onclick="calcRaise()">Hesapla</button><div class="result" id="mr">Sonuç burada görünecek.</div></article>
+<article class="card" data-tags="kar zarar kâr satış maliyet ticaret"><h2>Kâr-zarar hesaplama</h2><p class="desc">Satış fiyatına göre kazancını veya zararını gör.</p>
+<div class="fields"><div class="field"><label for="cost">Maliyet (TL)</label><input id="cost" type="number" min="0" placeholder="500"></div><div class="field"><label for="sell">Satış fiyatı (TL)</label><input id="sell" type="number" min="0" placeholder="750"></div></div><button onclick="calcProfit()">Hesapla</button><div class="result" id="pr">Sonuç burada görünecek.</div></article>
+<article class="card" data-tags="yaş doğum tarihi kaç yaşındayım"><h2>Yaş hesaplama</h2><p class="desc">Doğum tarihine göre yaşını hesapla.</p>
+<div class="fields"><div class="field full"><label for="birth">Doğum tarihi</label><input id="birth" type="date"></div></div><button onclick="calcAge()">Hesapla</button><div class="result" id="ar">Sonuç burada görünecek.</div></article>
+</div>
+<section class="info"><h2>HesapKolay nedir?</h2><p>HesapKolay; günlük yaşamda, alışverişte ve iş hayatında ihtiyaç duyulan temel hesaplamaları tek yerde sunmak için hazırlanmış ücretsiz bir hesaplama araçları sitesidir. Yüzde, indirim, KDV, yakıt maliyeti, kredi taksiti, maaş zammı, kâr-zarar ve yaş hesaplama araçlarını kullanmak için üyelik gerekmez.</p><p>Sonuçlar girilen bilgilere göre yaklaşık matematiksel hesaplamalardır. Finansal, vergisel veya hukuki kararlar vermeden önce ilgili kurum ve uzmanlardan güncel bilgi alın.</p></section>
+</main>
+<footer>© <span id="year"></span> HesapKolay · Kolay hesap, net sonuç.</footer>
+<script>
+const el=id=>document.getElementById(id), val=id=>Number(el(id).value), fmt=n=>new Intl.NumberFormat('tr-TR',{maximumFractionDigits:2}).format(n)+' TL';
+function show(id,s){el(id).textContent=s}
+function valid(ids){for(const id of ids){if(el(id).value===''||!Number.isFinite(val(id))||val(id)<0){alert('Lütfen geçerli ve sıfırdan küçük olmayan değerler gir.');return false}}return true}
+function calcPercent(){if(!valid(['yp','yo']))return;show('yr',fmt(val('yp')*val('yo')/100))}
+function calcDiscount(){if(!valid(['ip','io'])||val('io')>100){alert('İndirim oranı 0 ile 100 arasında olmalı.');return}let d=val('ip')*val('io')/100;show('ir','İndirim: '+fmt(d)+' · Yeni fiyat: '+fmt(val('ip')-d))}
+function calcVat(){if(!valid(['kp','ko']))return;let net=val('kp'),vat=net*val('ko')/100;show('kr','KDV: '+fmt(vat)+' · KDV dahil: '+fmt(net+vat))}
+function calcFuel(){if(!valid(['km','lt','fp']))return;let liters=val('km')*val('lt')/100;show('fr','Tahmini tüketim: '+liters.toFixed(2)+' litre · Yakıt tutarı: '+fmt(liters*val('fp')))}
+function calcLoan(){if(!valid(['ka','kv','kf'])||val('kv')<1){alert('Vade en az 1 ay olmalı.');return}let p=val('ka'),n=val('kv'),r=val('kf')/100,pay=r===0?p/n:p*r/(1-Math.pow(1+r,-n));show('krd','Aylık taksit: '+fmt(pay)+' · Toplam ödeme: '+fmt(pay*n))}
+function calcRaise(){if(!valid(['mp','mo']))return;let diff=val('mp')*val('mo')/100;show('mr','Zam: '+fmt(diff)+' · Yeni maaş: '+fmt(val('mp')+diff))}
+function calcProfit(){if(!valid(['cost','sell']))return;let d=val('sell')-val('cost');show('pr',(d>=0?'Kâr: ':'Zarar: ')+fmt(Math.abs(d))+' · Maliyet üzerinden '+(val('cost')?((d/val('cost'))*100).toFixed(2):'0')+'%')}
+function calcAge(){let s=el('birth').value;if(!s){alert('Doğum tarihini seç.');return}let b=new Date(s+'T00:00:00'),t=new Date();if(b>t){alert('Doğum tarihi gelecekte olamaz.');return}let y=t.getFullYear()-b.getFullYear(),m=t.getMonth()-b.getMonth(),d=t.getDate()-b.getDate();if(d<0){m--;d+=new Date(t.getFullYear(),t.getMonth(),0).getDate()}if(m<0){y--;m+=12}show('ar',y+' yaş, '+m+' ay, '+d+' gün')}
+el('search').addEventListener('input',e=>{let q=e.target.value.toLocaleLowerCase('tr');document.querySelectorAll('.card').forEach(c=>{c.classList.toggle('hidden',!(c.innerText+' '+c.dataset.tags).toLocaleLowerCase('tr').includes(q))})});
+el('year').textContent=new Date().getFullYear();
+</script>
+</body></html>
