@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://hesapkolay.github.io/Hesapkolay/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://hesapkolay.github.io/Hesapkolay/</loc></url>
+  <url><loc>https://hesapkolay.github.io/Hesapkolay/yuzde-hesaplama.html</loc></url>
+  <url><loc>https://hesapkolay.github.io/Hesapkolay/indirim-hesaplama.html</loc></url>
+  <url><loc>https://hesapkolay.github.io/Hesapkolay/kdv-hesaplama.html</loc></url>
+  <url><loc>https://hesapkolay.github.io/Hesapkolay/kredi-hesaplama.html</loc></url>
+  <url><loc>https://hesapkolay.github.io/Hesapkolay/yakit-tuketimi-hesaplama.html</loc></url>
+  <url><loc>https://hesapkolay.github.io/Hesapkolay/maas-zam-hesaplama.html</loc></url>
 </urlset>
