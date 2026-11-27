@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta name="google-site-verification" content="ze83T4tOZZ9piul8HNobpsdWhw6Z4KsJm8yRREGBn88" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Yüzde, indirim, KDV, yakıt, kredi, maaş zammı, kâr-zarar ve yaş hesaplama araçları. Ücretsiz ve kolay hesaplama.">
@@ -55,8 +54,20 @@ footer{text-align:center;padding:24px;color:var(--muted);font-size:12px}
 <div class="fields"><div class="field"><label for="cost">Maliyet (TL)</label><input id="cost" type="number" min="0" placeholder="500"></div><div class="field"><label for="sell">Satış fiyatı (TL)</label><input id="sell" type="number" min="0" placeholder="750"></div></div><button onclick="calcProfit()">Hesapla</button><div class="result" id="pr">Sonuç burada görünecek.</div></article>
 <article class="card" data-tags="yaş doğum tarihi kaç yaşındayım"><h2>Yaş hesaplama</h2><p class="desc">Doğum tarihine göre yaşını hesapla.</p>
 <div class="fields"><div class="field full"><label for="birth">Doğum tarihi</label><input id="birth" type="date"></div></div><button onclick="calcAge()">Hesapla</button><div class="result" id="ar">Sonuç burada görünecek.</div></article>
+
+<article class="card" data-tags="kredi kartı asgari ödeme borç"><h2>Kredi kartı asgari ödeme</h2><p class="desc">Kart borcunun belirlediğin asgari ödeme oranına göre tutarını hesapla.</p>
+<div class="fields"><div class="field"><label for="kkb">Dönem borcu (TL)</label><input id="kkb" type="number" min="0" placeholder="10000"></div><div class="field"><label for="kko">Asgari oran (%)</label><input id="kko" type="number" min="0" max="100" value="20"></div></div><button onclick="calcCardMin()">Hesapla</button><div class="result" id="kkr">Sonuç burada görünecek.</div><div class="note">Gerçek asgari ödeme oranı kartınıza ve güncel mevzuata göre değişebilir. Bankanızın ekstresini esas alın.</div></article>
+<article class="card" data-tags="altın gram çeyrek yarım tam fiyat hesaplama"><h2>Altın tutarı hesaplama</h2><p class="desc">Gram miktarı ve gram fiyatıyla yaklaşık altın değerini hesapla.</p>
+<div class="fields"><div class="field"><label for="ag">Altın miktarı (gram)</label><input id="ag" type="number" min="0" step="0.001" placeholder="5"></div><div class="field"><label for="af">Gram fiyatı (TL)</label><input id="af" type="number" min="0" placeholder="5000"></div></div><button onclick="calcGold()">Hesapla</button><div class="result" id="agr">Sonuç burada görünecek.</div><div class="note">Alış-satış makası, işçilik ve ürün türü dahil değildir. Güncel gram fiyatını kendin gir.</div></article>
+<article class="card" data-tags="döviz çevirme dolar euro kur para"><h2>Döviz çevirme</h2><p class="desc">Girdiğin kura göre döviz tutarını TL'ye çevir.</p>
+<div class="fields"><div class="field"><label for="dv">Döviz miktarı</label><input id="dv" type="number" min="0" placeholder="100"></div><div class="field"><label for="dk">1 birim döviz kuru (TL)</label><input id="dk" type="number" min="0" step="0.0001" placeholder="Örn. 40"></div></div><button onclick="calcFx()">Hesapla</button><div class="result" id="dvr">Sonuç burada görünecek.</div><div class="note">Canlı kur değildir. Banka veya döviz bürosunun uyguladığı güncel kuru gir.</div></article>
+<article class="card" data-tags="elektrik faturası tüketim kwh enerji"><h2>Elektrik tüketim maliyeti</h2><p class="desc">Elektrik tüketimini girdiğin birim fiyatla yaklaşık hesapla.</p>
+<div class="fields"><div class="field"><label for="ek">Tüketim (kWh)</label><input id="ek" type="number" min="0" placeholder="200"></div><div class="field"><label for="eb">Birim fiyat (TL/kWh)</label><input id="eb" type="number" min="0" step="0.0001" placeholder="3"></div></div><button onclick="calcElectric()">Hesapla</button><div class="result" id="er">Sonuç burada görünecek.</div><div class="note">Vergi, dağıtım bedeli ve tarife ayrıntıları faturaya göre değişebilir. Sonuç yaklaşık tüketim bedelidir.</div></article>
+<article class="card" data-tags="mesai fazla mesai saat ücret maaş çalışma"><h2>Mesai ücreti hesaplama</h2><p class="desc">Saatlik ücret ve mesai saatiyle yaklaşık fazla mesai tutarını bul.</p>
+<div class="fields"><div class="field"><label for="ms">Saatlik ücret (TL)</label><input id="ms" type="number" min="0" placeholder="150"></div><div class="field"><label for="mh">Mesai saati</label><input id="mh" type="number" min="0" step="0.5" placeholder="10"></div><div class="field full"><label for="mo2">Mesai çarpanı</label><input id="mo2" type="number" min="0" step="0.1" value="1.5"></div></div><button onclick="calcOvertime()">Hesapla</button><div class="result" id="msr">Sonuç burada görünecek.</div><div class="note">Örnek çarpan 1,5'tir. Gerçek ücret hesabı çalışma düzeni ve mevzuata göre değişebilir.</div></article>
+
 </div>
-<section class="info"><h2>HesapKolay nedir?</h2><p>HesapKolay; günlük yaşamda, alışverişte ve iş hayatında ihtiyaç duyulan temel hesaplamaları tek yerde sunmak için hazırlanmış ücretsiz bir hesaplama araçları sitesidir. Yüzde, indirim, KDV, yakıt maliyeti, kredi taksiti, maaş zammı, kâr-zarar ve yaş hesaplama araçlarını kullanmak için üyelik gerekmez.</p><p>Sonuçlar girilen bilgilere göre yaklaşık matematiksel hesaplamalardır. Finansal, vergisel veya hukuki kararlar vermeden önce ilgili kurum ve uzmanlardan güncel bilgi alın.</p></section>
+<section class="info"><h2>HesapKolay nedir?</h2><p>HesapKolay; günlük yaşamda, alışverişte ve iş hayatında ihtiyaç duyulan temel hesaplamaları tek yerde sunmak için hazırlanmış ücretsiz bir hesaplama araçları sitesidir. Yüzde, indirim, KDV, yakıt, kredi, maaş, kâr-zarar, yaş, kredi kartı, altın, döviz, elektrik ve mesai hesaplama araçlarını kullanmak için üyelik gerekmez.</p><p>Sonuçlar girilen bilgilere göre yaklaşık matematiksel hesaplamalardır. Finansal, vergisel veya hukuki kararlar vermeden önce ilgili kurum ve uzmanlardan güncel bilgi alın.</p></section>
 </main>
 <footer>© <span id="year"></span> HesapKolay · Kolay hesap, net sonuç.</footer>
 <script>
@@ -73,5 +84,12 @@ function calcProfit(){if(!valid(['cost','sell']))return;let d=val('sell')-val('c
 function calcAge(){let s=el('birth').value;if(!s){alert('Doğum tarihini seç.');return}let b=new Date(s+'T00:00:00'),t=new Date();if(b>t){alert('Doğum tarihi gelecekte olamaz.');return}let y=t.getFullYear()-b.getFullYear(),m=t.getMonth()-b.getMonth(),d=t.getDate()-b.getDate();if(d<0){m--;d+=new Date(t.getFullYear(),t.getMonth(),0).getDate()}if(m<0){y--;m+=12}show('ar',y+' yaş, '+m+' ay, '+d+' gün')}
 el('search').addEventListener('input',e=>{let q=e.target.value.toLocaleLowerCase('tr');document.querySelectorAll('.card').forEach(c=>{c.classList.toggle('hidden',!(c.innerText+' '+c.dataset.tags).toLocaleLowerCase('tr').includes(q))})});
 el('year').textContent=new Date().getFullYear();
+
+function calcCardMin(){if(!valid(['kkb','kko'])||val('kko')>100){alert('Oran 0 ile 100 arasında olmalı.');return}show('kkr','Yaklaşık asgari ödeme: '+fmt(val('kkb')*val('kko')/100))}
+function calcGold(){if(!valid(['ag','af']))return;show('agr','Yaklaşık toplam değer: '+fmt(val('ag')*val('af')))}
+function calcFx(){if(!valid(['dv','dk']))return;show('dvr','Yaklaşık karşılık: '+fmt(val('dv')*val('dk')))}
+function calcElectric(){if(!valid(['ek','eb']))return;show('er','Yaklaşık tüketim bedeli: '+fmt(val('ek')*val('eb')))}
+function calcOvertime(){if(!valid(['ms','mh','mo2']))return;show('msr','Yaklaşık mesai ücreti: '+fmt(val('ms')*val('mh')*val('mo2')))}
+
 </script>
 </body></html>
