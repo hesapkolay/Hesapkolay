@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yakıt Tüketimi Hesaplama - 100 km Yakıt ve Yol Masrafı | HesapKolay</title>
+<meta name="description" content="Aracınızın 100 km yakıt tüketimini, yolculukta harcayacağı yakıtı ve toplam yakıt masrafını kolayca hesaplayın.">
+<link rel="canonical" href="https://hesapkolay.github.io/Hesapkolay/yakit-tuketimi-hesaplama.html">
+<style>
+body{font-family:Arial,sans-serif;background:#f4f6fa;margin:0;color:#202b3c}
+header{background:#172b4d;color:white;padding:22px;text-align:center}
+main{max-width:650px;margin:30px auto;padding:20px}
+.card{background:white;padding:24px;border-radius:14px;box-shadow:0 3px 15px #0001}
+h1{font-size:26px}
+label{display:block;margin-top:16px;font-weight:bold}
+input{width:100%;box-sizing:border-box;padding:13px;margin-top:7px;border:1px solid #ccd3df;border-radius:8px;font-size:17px}
+button{width:100%;padding:14px;margin-top:20px;background:#2463eb;color:white;border:0;border-radius:8px;font-size:17px;font-weight:bold}
+#sonuc{margin-top:20px;padding:15px;background:#eaf2ff;border-radius:8px;font-size:18px;font-weight:bold;line-height:1.8}
+section{background:white;padding:20px;border-radius:12px;margin-top:20px;line-height:1.7}
+a{color:#2463eb}
+</style>
+</head>
+<body>
+<header>
+<h2>HesapKolay</h2>
+<p>Kolay, hızlı ve ücretsiz hesaplama araçları</p>
+</header>
+<main>
+<div class="card">
+<h1>Yakıt Tüketimi Hesaplama</h1>
+<p>Aracınızın yakıt tüketimini ve yolculuk maliyetini hesaplayın.</p>
+<label>100 km'de tüketim (litre)</label>
+<input type="number" id="tuketim" min="0" step="any" placeholder="Örneğin 6.5">
+<label>Gidilecek mesafe (km)</label>
+<input type="number" id="mesafe" min="0" step="any" placeholder="Örneğin 350">
+<label>Yakıtın litre fiyatı (TL)</label>
+<input type="number" id="fiyat" min="0" step="any" placeholder="Örneğin 55">
+<button onclick="hesapla()">Yakıt Masrafını Hesapla</button>
+<div id="sonuc" aria-live="polite">Sonuç burada görünecek.</div>
+</div>
+<section>
+<h2>Yakıt tüketimi nasıl hesaplanır?</h2>
+<p>Aracın 100 kilometrede tükettiği litre miktarı, gidilecek mesafe ve yakıtın litre fiyatı kullanılarak yolculuk maliyeti bulunabilir.</p>
+<p><strong>Formül:</strong> Tüketim × Mesafe ÷ 100</p>
+<p><strong>Örnek:</strong> 100 km'de 6 litre tüketen bir araç, 300 km yol için 18 litre yakıt harcar.</p>
+<h2>Yolculuk yakıt masrafı nasıl bulunur?</h2>
+<p>Harcanacak yakıt miktarı litre fiyatıyla çarpılır. Böylece tahmini toplam yakıt maliyeti hesaplanır. Gerçek tüketim sürüş tarzına, trafik ve yol koşullarına göre değişebilir.</p>
+<p>Diğer hesaplama araçları için <a href="index.html">HesapKolay ana sayfasını</a> ziyaret edin.</p>
+</section>
+</main>
+<script>
+function hesapla(){
+const tuketim=parseFloat(document.getElementById("tuketim").value);
+const mesafe=parseFloat(document.getElementById("mesafe").value);
+const fiyat=parseFloat(document.getElementById("fiyat").value);
+const sonuc=document.getElementById("sonuc");
+if(!Number.isFinite(tuketim)||!Number.isFinite(mesafe)||!Number.isFinite(fiyat)||tuketim<0||mesafe<0||fiyat<0){
+sonuc.textContent="Lütfen tüm alanlara geçerli, negatif olmayan sayılar girin.";
+return;
+}
+const litre=tuketim*mesafe/100;
+const masraf=litre*fiyat;
+const fmt=n=>n.toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2});
+sonuc.innerHTML="Harcanacak yakıt: "+fmt(litre)+" litre<br>Toplam yakıt masrafı: "+fmt(masraf)+" TL";
+}
+</script>
+</body>
+</html>
