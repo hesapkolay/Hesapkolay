@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yüzde Hesaplama - Yüzde Kaçtır Hesapla | HesapKolay</title>
+<meta name="description" content="Yüzde hesaplama aracımızla bir sayının yüzdesini, iki sayı arasındaki yüzde değişimini kolayca hesaplayın. Ücretsiz ve hızlı yüzde hesaplama.">
+<link rel="canonical" href="https://hesapkolay.github.io/Hesapkolay/yuzde-hesaplama.html">
+<style>
+body{font-family:Arial,sans-serif;background:#f4f6fa;margin:0;color:#202b3c}
+header{background:#172b4d;color:white;padding:22px;text-align:center}
+main{max-width:650px;margin:30px auto;padding:20px}
+.card{background:white;padding:24px;border-radius:14px;box-shadow:0 3px 15px #0001}
+h1{font-size:26px}
+label{display:block;margin-top:16px;font-weight:bold}
+input{width:100%;box-sizing:border-box;padding:13px;margin-top:7px;border:1px solid #ccd3df;border-radius:8px;font-size:17px}
+button{width:100%;padding:14px;margin-top:20px;background:#2463eb;color:white;border:0;border-radius:8px;font-size:17px;font-weight:bold}
+#sonuc{margin-top:20px;padding:15px;background:#eaf2ff;border-radius:8px;font-size:20px;font-weight:bold}
+a{color:#2463eb}
+section{background:white;padding:20px;border-radius:12px;margin-top:20px;line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+<h2>HesapKolay</h2>
+<p>Kolay, hızlı ve ücretsiz hesaplama araçları</p>
+</header>
+<main>
+<div class="card">
+<h1>Yüzde Hesaplama</h1>
+<p>Bir sayının yüzde kaçını bulmak istiyorsunuz? Değerleri girin ve hemen hesaplayın.</p>
+<label>Hesaplanacak sayı</label>
+<input type="number" id="sayi" placeholder="Örneğin 500">
+<label>Yüzde oranı (%)</label>
+<input type="number" id="oran" placeholder="Örneğin 20">
+<button onclick="hesapla()">Yüzdeyi Hesapla</button>
+<div id="sonuc" aria-live="polite">Sonuç burada görünecek.</div>
+</div>
+<section>
+<h2>Yüzde hesaplama nasıl yapılır?</h2>
+<p>Bir sayının belirli bir yüzdesini bulmak için sayı ile yüzde oranı çarpılır ve sonuç 100'e bölünür.</p>
+<p><strong>Formül:</strong> Sayı × Yüzde oranı ÷ 100</p>
+<p><strong>Örnek:</strong> 500 sayısının %20'si 100 eder. Çünkü 500 × 20 ÷ 100 = 100.</p>
+<h2>Yüzde hesaplama nerelerde kullanılır?</h2>
+<p>İndirim hesaplama, zam oranı bulma, alışveriş, maaş artışı, kâr ve zarar hesaplama gibi birçok alanda yüzde hesabı kullanılır.</p>
+<p>Diğer hesaplama araçları için <a href="index.html">HesapKolay ana sayfasını</a> ziyaret edebilirsiniz.</p>
+</section>
+</main>
+<script>
+function hesapla(){
+const sayi=parseFloat(document.getElementById("sayi").value);
+const oran=parseFloat(document.getElementById("oran").value);
+const sonuc=document.getElementById("sonuc");
+if(!Number.isFinite(sayi)||!Number.isFinite(oran)){
+sonuc.textContent="Lütfen iki alana da geçerli sayı girin.";
+return;
+}
+const toplam=sayi*oran/100;
+sonuc.textContent=sayi+" sayısının %"+oran+" değeri: "+toplam.toLocaleString("tr-TR",{maximumFractionDigits:2});
+}
+</script>
+</body>
+</html>
