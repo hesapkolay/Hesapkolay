@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KDV Hesaplama - KDV Dahil ve Hariç Fiyat Hesapla | HesapKolay</title>
+<meta name="description" content="KDV hesaplama aracıyla KDV dahil fiyatı, KDV hariç tutarı ve KDV miktarını kolayca hesaplayın. Ücretsiz ve hızlı hesaplama.">
+<link rel="canonical" href="https://hesapkolay.github.io/Hesapkolay/kdv-hesaplama.html">
+<style>
+body{font-family:Arial,sans-serif;background:#f4f6fa;margin:0;color:#202b3c}
+header{background:#172b4d;color:white;padding:22px;text-align:center}
+main{max-width:650px;margin:30px auto;padding:20px}
+.card{background:white;padding:24px;border-radius:14px;box-shadow:0 3px 15px #0001}
+h1{font-size:26px}
+label{display:block;margin-top:16px;font-weight:bold}
+input,select{width:100%;box-sizing:border-box;padding:13px;margin-top:7px;border:1px solid #ccd3df;border-radius:8px;font-size:17px;background:white}
+button{width:100%;padding:14px;margin-top:20px;background:#2463eb;color:white;border:0;border-radius:8px;font-size:17px;font-weight:bold}
+#sonuc{margin-top:20px;padding:15px;background:#eaf2ff;border-radius:8px;font-size:18px;font-weight:bold;line-height:1.8}
+section{background:white;padding:20px;border-radius:12px;margin-top:20px;line-height:1.7}
+a{color:#2463eb}
+</style>
+</head>
+<body>
+<header>
+<h2>HesapKolay</h2>
+<p>Kolay, hızlı ve ücretsiz hesaplama araçları</p>
+</header>
+<main>
+<div class="card">
+<h1>KDV Hesaplama</h1>
+<p>KDV dahil veya KDV hariç fiyatı ve KDV tutarını kolayca hesaplayın.</p>
+<label>İşlem türü</label>
+<select id="tur">
+<option value="ekle">KDV hariç fiyata KDV ekle</option>
+<option value="cikar">KDV dahil fiyattan KDV çıkar</option>
+</select>
+<label>Fiyat (TL)</label>
+<input type="number" id="fiyat" min="0" step="any" placeholder="Örneğin 1000">
+<label>KDV oranı</label>
+<select id="oran">
+<option value="1">%1</option>
+<option value="10">%10</option>
+<option value="20" selected>%20</option>
+</select>
+<button onclick="hesapla()">KDV Hesapla</button>
+<div id="sonuc" aria-live="polite">Sonuç burada görünecek.</div>
+</div>
+<section>
+<h2>KDV hesaplama nasıl yapılır?</h2>
+<p>KDV, mal ve hizmetlerin satışında uygulanan katma değer vergisidir. KDV hesaplamak için önce fiyat ve uygulanacak vergi oranı belirlenir.</p>
+<p><strong>KDV ekleme:</strong> KDV hariç fiyat × KDV oranı ÷ 100 işlemiyle vergi tutarı bulunur ve fiyata eklenir.</p>
+<p><strong>Örnek:</strong> 1.000 TL tutarındaki bir ürüne %20 KDV eklenirse KDV 200 TL, KDV dahil fiyat 1.200 TL olur.</p>
+<h2>KDV hesaplama ne işe yarar?</h2>
+<p>Alışveriş, fatura, satış fiyatı ve işletme giderlerinde KDV tutarını ve toplam fiyatı öğrenmek için kullanılabilir. Gerçek işlemlerde uygulanacak oran ürün veya hizmetin türüne göre değişebilir.</p>
+<p>Diğer araçlar için <a href="index.html">HesapKolay ana sayfasını</a> ziyaret edin.</p>
+</section>
+</main>
+<script>
+function hesapla(){
+const fiyat=parseFloat(document.getElementById("fiyat").value);
+const oran=parseFloat(document.getElementById("oran").value);
+const tur=document.getElementById("tur").value;
+const sonuc=document.getElementById("sonuc");
+if(!Number.isFinite(fiyat)||fiyat<0){
+sonuc.textContent="Lütfen geçerli ve sıfırdan küçük olmayan bir fiyat girin.";
+return;
+}
+let kdv,toplam,haric;
+if(tur==="ekle"){
+kdv=fiyat*oran/100;
+haric=fiyat;
+toplam=fiyat+kdv;
+}else{
+kdv=fiyat*oran/(100+oran);
+toplam=fiyat;
+haric=fiyat-kdv;
+}
+const fmt=n=>n.toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2});
+sonuc.innerHTML="KDV tutarı: "+fmt(kdv)+" TL<br>KDV hariç fiyat: "+fmt(haric)+" TL<br>KDV dahil fiyat: "+fmt(toplam)+" TL";
+}
+</script>
+</body>
+</html>
