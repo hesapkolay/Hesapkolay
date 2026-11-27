@@ -3,9 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Yüzde, indirim, KDV, yakıt, kredi, maaş zammı, kâr-zarar ve yaş hesaplama araçları. Ücretsiz ve kolay hesaplama.">
+<meta name="description" content="Yüzde, indirim, KDV, yakıt masrafı, kredi taksiti, maaş zammı, kâr-zarar, yaş, altın, döviz ve elektrik hesaplama araçlarını ücretsiz kullan.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hesapkolay.github.io/Hesapkolay/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HesapKolay – Ücretsiz Hesaplama Araçları">
+<meta property="og:description" content="Günlük hesaplamalarını ücretsiz ve kolayca yap. Yüzde, indirim, KDV, yakıt, kredi ve daha fazlası.">
+<meta property="og:url" content="https://hesapkolay.github.io/Hesapkolay/">
 <meta name="theme-color" content="#1457d9">
-<title>HesapKolay – Ücretsiz Hesaplama Araçları</title>
+<title>HesapKolay | Ücretsiz Yüzde, İndirim, KDV ve Diğer Hesaplamalar</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "HesapKolay",
+  "url": "https://hesapkolay.github.io/Hesapkolay/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "tr-TR",
+  "description": "Yüzde, indirim, KDV, yakıt, kredi, maaş, kâr-zarar, yaş, altın, döviz, elektrik ve mesai hesaplama araçları.",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}
+}
+</script>
 <style>
 :root{--blue:#1457d9;--ink:#172033;--muted:#64748b;--bg:#f4f7fb;--line:#e5eaf2;--white:#fff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
@@ -36,6 +55,7 @@ footer{text-align:center;padding:24px;color:var(--muted);font-size:12px}
   <div class="hero"><h1>Aradığın hesabı<br>hemen yap.</h1><p>Ücretsiz hesaplama araçları. Değerleri gir, sonucunu saniyeler içinde öğren.</p></div>
 </div></header>
 <main>
+<section class="info" style="margin-top:0;margin-bottom:18px"><h2>Ücretsiz online hesaplama araçları</h2><p>HesapKolay, günlük hayatta ihtiyaç duyabileceğin hesaplamaları tek sayfada ve ücretsiz sunar. Yüzde veya indirim hesaplamak, KDV eklemek, araç yakıt masrafını bulmak, kredi taksitini tahmin etmek ya da maaş zammını görmek için ilgili aracı seçip değerleri girmen yeterli. Üyelik gerekmez.</p></section>
 <input class="search" id="search" placeholder="Hesaplama ara… Örn. yakıt, KDV, indirim" aria-label="Hesaplama araçlarında ara">
 <div class="tools" id="tools">
 <article class="card" data-tags="yüzde oran matematik"><h2>Yüzde hesaplama</h2><p class="desc">Bir sayının belirli yüzdesini bul.</p>
@@ -67,6 +87,16 @@ footer{text-align:center;padding:24px;color:var(--muted);font-size:12px}
 <div class="fields"><div class="field"><label for="ms">Saatlik ücret (TL)</label><input id="ms" type="number" min="0" placeholder="150"></div><div class="field"><label for="mh">Mesai saati</label><input id="mh" type="number" min="0" step="0.5" placeholder="10"></div><div class="field full"><label for="mo2">Mesai çarpanı</label><input id="mo2" type="number" min="0" step="0.1" value="1.5"></div></div><button onclick="calcOvertime()">Hesapla</button><div class="result" id="msr">Sonuç burada görünecek.</div><div class="note">Örnek çarpan 1,5'tir. Gerçek ücret hesabı çalışma düzeni ve mevzuata göre değişebilir.</div></article>
 
 </div>
+<section class="info">
+<h2>Hangi hesaplamaları yapabilirsin?</h2>
+<p><strong>Yüzde ve indirim hesaplama:</strong> Bir sayının yüzde kaçını bulabilir, indirim oranını kullanarak ürünün indirimli fiyatını hesaplayabilirsin. <strong>KDV hesaplama:</strong> Tutarın üzerine gireceğin KDV oranını ekleyerek KDV tutarını ve toplam fiyatı görebilirsin.</p>
+<p><strong>Yakıt ve araç masrafı:</strong> Mesafe, 100 kilometrede tüketim ve litre fiyatını girerek yolculuğun yaklaşık yakıt giderini hesaplayabilirsin. <strong>Kredi taksiti:</strong> Kredi tutarı, vade ve aylık faiz oranına göre yaklaşık aylık taksiti görebilirsin.</p>
+<p><strong>Maaş, kâr-zarar ve mesai:</strong> Zam sonrası maaşını, alış-satış arasındaki kâr veya zararı ve girdiğin saatlik ücrete göre yaklaşık mesai tutarını hesaplayabilirsin. <strong>Altın, döviz ve elektrik:</strong> Kendi girdiğin fiyat, kur veya birim bedel üzerinden yaklaşık tutarları bulabilirsin.</p>
+<h2>Sık sorulan sorular</h2>
+<p><strong>HesapKolay ücretsiz mi?</strong><br>Evet. Hesaplama araçlarını ücretsiz kullanabilir, üyelik oluşturmadan sonuç alabilirsin.</p>
+<p><strong>Hesaplamalar güncel fiyat ve kurları otomatik alıyor mu?</strong><br>Hayır. Altın, döviz, yakıt ve elektrik gibi araçlarda güncel fiyat veya birim bedeli sen girersin. Sonuçlar girdiğin değerlere göre hesaplanır.</p>
+<p><strong>Kredi ve mesai sonuçları kesin midir?</strong><br>Hayır. Bunlar yaklaşık matematiksel sonuçlardır. Banka masrafları, vergiler, çalışma düzeni ve yürürlükteki mevzuat sonucu değiştirebilir.</p>
+</section>
 <section class="info"><h2>HesapKolay nedir?</h2><p>HesapKolay; günlük yaşamda, alışverişte ve iş hayatında ihtiyaç duyulan temel hesaplamaları tek yerde sunmak için hazırlanmış ücretsiz bir hesaplama araçları sitesidir. Yüzde, indirim, KDV, yakıt, kredi, maaş, kâr-zarar, yaş, kredi kartı, altın, döviz, elektrik ve mesai hesaplama araçlarını kullanmak için üyelik gerekmez.</p><p>Sonuçlar girilen bilgilere göre yaklaşık matematiksel hesaplamalardır. Finansal, vergisel veya hukuki kararlar vermeden önce ilgili kurum ve uzmanlardan güncel bilgi alın.</p></section>
 </main>
 <footer>© <span id="year"></span> HesapKolay · Kolay hesap, net sonuç.</footer>
